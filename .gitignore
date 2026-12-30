@@ -1,0 +1,30 @@
+# 编译产物
+*.exe
+*.o
+*.obj
+*.pdb
+*.ilk
+*.res
+/build/
+/out/
+/bin/
+/obj/
+
+# 编辑器和本地配置
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.env
+.env.*
+*.local
+*.log
+*.tmp
+*.bak
+*.dmp
+
+# 系统生成的文件
+Thumbs.db
+Desktop.ini
+.DS_Store
