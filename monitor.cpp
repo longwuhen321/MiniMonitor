@@ -112,6 +112,12 @@ struct GraphicsCard {
         }
     }
     ~GraphicsCard() { if (handle) D3DKMTCloseAdapter(&handle); }
+    // PDH 返回的 LUID 可能含大写十六进制字母。匹配后用后缀区分物理设备和引擎。
+    const wchar_t* counterSuffix(const wchar_t* name) const {
+        if (!luid[0]) return nullptr;
+        int pos = FindStringOrdinal(FIND_FROMSTART, name, -1, luid, -1, TRUE);
+        return pos < 0 ? nullptr : name + pos + wcslen(luid);
+    }
     int temperature() const {
         constexpr UINT adapterPerfData = 62;
         AdapterPerformance info{};
@@ -203,8 +209,8 @@ struct Sampler {
         std::map<std::wstring_view, double> loads;
         double busy = -1;
         perf.each(gpu, [&](const wchar_t* name, double value) {
-            auto key = wcsstr(name, L"luid_");
-            if (!key || !wcsstr(key, card.luid)) return;
+            auto key = card.counterSuffix(name);
+            if (!key) return;
             double& sum = loads[key];
             sum += value;
             busy = std::max(busy, sum);
@@ -212,7 +218,7 @@ struct Sampler {
         s.gpu.push(std::min(busy, 100.0));
         s.videoUsed = -1;
         perf.each(vram, [&](const wchar_t* name, double bytes) {
-            if (wcsstr(name, card.luid)) s.videoUsed = std::max(s.videoUsed, bytes / GiB);
+            if (card.counterSuffix(name)) s.videoUsed = std::max(s.videoUsed, bytes / GiB);
         });
         s.videoTotal = card.total;
         s.vram.push(card.total > 0 && s.videoUsed >= 0 ? 100 * s.videoUsed / card.total : -1);
