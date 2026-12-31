@@ -1,14 +1,20 @@
 **MiniMonitor** 是用 C++ 和 Win32 编写的 Windows 桌面性能悬浮窗。精简模式显示 CPU、GPU、内存、磁盘和网络的实时数据。双击面板可查看最近约 60 秒的曲线，拖到屏幕边缘后可收起为 CPU / GPU 悬浮球。
 
+**[下载最新版 MiniMonitor.exe（Windows x64）](https://github.com/longwuhen321/MiniMonitor/releases/latest/download/MiniMonitor.exe)** · [版本说明](https://github.com/longwuhen321/MiniMonitor/releases/latest) · [SHA-256 校验文件](https://github.com/longwuhen321/MiniMonitor/releases/latest/download/SHA256SUMS.txt)
+
 ![左侧为明亮和暗黑风格的精简面板及悬浮球，右侧为详细模式下的性能曲线](docs/images/preview.png)
 
 图中所有数值和曲线均为模拟数据，由程序的绘图代码生成。
 
 # 快速开始
 
-本仓库的 win 分支提供 Windows 版源码。编译完成后，只需保留 MiniMonitor.exe 即可运行。
+## 直接运行
 
-## 编译和运行
+点击上方的 **下载最新版 MiniMonitor.exe**，保存后双击运行，无需安装或编译。如果旧版正在运行，请先右键点击悬浮窗，选择 **退出 MiniMonitor**，再替换文件。
+
+启动后，屏幕右上方会出现明亮风格的精简面板。磁盘和网络速率需要相邻两次采样，启动时可能短暂显示“—”。
+
+## 从源码编译
 
 已在 Windows 10 22H2 x64 上使用 MinGW-w64 GCC 14.2.0 验证构建。请使用 64 位 MinGW-w64 工具链，并确保 PowerShell 能找到 g++.exe 和 windres.exe。
 
@@ -20,7 +26,7 @@
 .\build.bat
 ```
 
-构建成功后，双击同一目录下的 MiniMonitor.exe。屏幕右上方会出现明亮风格的精简面板。磁盘和网络速率需要相邻两次采样，启动时可能短暂显示“—”。
+构建成功后，双击同一目录下的 MiniMonitor.exe。运行时只需保留这个文件。
 
 如果命令行提示找不到编译工具，请检查工具链的 bin 目录是否已加入 PATH，重新打开 PowerShell 后再构建。
 
